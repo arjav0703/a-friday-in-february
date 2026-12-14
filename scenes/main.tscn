@@ -1,9 +1,37 @@
 [gd_scene format=3 uid="uid://cn0s80spqcq8y"]
 
 [ext_resource type="Texture2D" uid="uid://vdc8c0j600q0" path="res://assets/bg.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cqjn5k5exahor" path="res://scripts/cat.gd" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://br7l18ces7yb8" path="res://assets/meow.png" id="3_jyhfs"]
+
+[sub_resource type="GDScript" id="GDScript_tbgi4"]
+script/source = "extends StaticBody2D
+"
+
+[sub_resource type="GDScript" id="GDScript_tefeu"]
+script/source = "extends CollisionPolygon2D
+"
 
 [node name="Node" type="Node2D" unique_id=766989288]
 
-[node name="Bg" type="Sprite2D" parent="." unique_id=1752886998]
-position = Vector2(481, 311)
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1804286330]
+script = SubResource("GDScript_tbgi4")
+
+[node name="Bg" type="Sprite2D" parent="StaticBody2D" unique_id=1752886998]
+position = Vector2(960, 540)
 texture = ExtResource("1_o5qli")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=527759608]
+polygon = PackedVector2Array(-22, 778, 107, 742, 244, 832, 386, 829, 504, 778, 661, 770, 779, 776, 883, 806, 974, 827, 1048, 813, 1145, 793, 1225, 784, 1289, 788, 1347, 795, 1386, 805, 1451, 820, 1542, 807, 1622, 772, 1690, 763, 1795, 766, 1848, 775, 1888, 790, 1918, 812, 1921, 1080, 1, 1082)
+
+[node name="cat" type="CharacterBody2D" parent="." unique_id=924598010]
+script = ExtResource("2_sugp2")
+
+[node name="Sprite2D" type="Sprite2D" parent="cat" unique_id=1196345388]
+position = Vector2(1379.9999, 650)
+scale = Vector2(0.49902338, 0.49902338)
+texture = ExtResource("3_jyhfs")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="cat" unique_id=1499563565]
+polygon = PackedVector2Array(1241, 608, 1229, 586, 1228, 561, 1243, 547, 1270, 546, 1276, 561, 1285, 582, 1309, 559, 1325, 549, 1344, 550, 1359, 559, 1363, 578, 1357, 592, 1345, 603, 1333, 613, 1350, 619, 1368, 613, 1402, 617, 1430, 630, 1449, 643, 1465, 654, 1476, 669, 1487, 685, 1503, 704, 1508, 722, 1489, 735, 1466, 720, 1452, 711, 1449, 703, 1449, 696, 1445, 704, 1446, 713, 1450, 724, 1449, 736, 1448, 746, 1444, 754, 1435, 758, 1423, 756, 1414, 747, 1413, 747, 1405, 757, 1391, 757, 1384, 752, 1383, 740, 1383, 732, 1391, 720, 1398, 711, 1388, 704, 1375, 706, 1365, 709, 1370, 729, 1361, 745, 1351, 753, 1344, 756, 1330, 751, 1323, 741, 1308, 740, 1284, 739, 1280, 732, 1285, 712, 1288, 695, 1292, 677, 1285, 676, 1256, 669, 1245, 661, 1237, 645, 1234, 635, 1234, 623)
+script = SubResource("GDScript_tefeu")
